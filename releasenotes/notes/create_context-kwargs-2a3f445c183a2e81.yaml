@@ -1,0 +1,5 @@
+---
+upgrade:
+  - |
+    The ``yaql.create_context`` method now requires keyword arguments for
+    feature flags, such as system.
