@@ -56,7 +56,7 @@ class TestCase(testtools.TestCase):
     @property
     def context(self):
         if self._context is None:
-            self._context = yaql.create_context(delegates=True)
+            self._context = yaql.create_context(delegates=True, yaqlized=True)
         return self._context
 
     @property

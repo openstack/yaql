@@ -12,6 +12,8 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 
+import warnings
+
 YAQLIZATION_ATTR = '__yaqlization__'
 
 
@@ -26,6 +28,15 @@ def yaqlize(
     attribute_remapping=None,
     blacklist_remapped_attributes=True,
 ):
+    if not whitelist and not blacklist:
+        warnings.warn(
+            "A class/object is yaqlized without whitelist/blacklist. "
+            "This permits access to any available interfaces, including "
+            "the built-in interfaces.",
+            FutureWarning,
+            stacklevel=2,
+        )
+
     def func(something):
         if not hasattr(something, YAQLIZATION_ATTR):
             setattr(

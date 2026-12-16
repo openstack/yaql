@@ -1,0 +1,11 @@
+---
+upgrade:
+  - |
+    The ``yaqlization`` feature is now disabled by default. To use the feature
+    enable the feature explicitly when initializing a context.
+
+    .. code-block:: python
+
+      import yaql
+
+      yaql.create_context(yaqlized=True)

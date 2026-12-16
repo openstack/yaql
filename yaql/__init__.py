@@ -96,7 +96,7 @@ def create_context(
     delegates=False,
     convention=None,
     datetime=True,
-    yaqlized=True,
+    yaqlized=False,
     group_by_agg_fallback=True,
 ):
 
