@@ -12,6 +12,8 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 
+import warnings
+
 import pbr.version
 
 from yaql.language import contexts
@@ -96,9 +98,17 @@ def create_context(
     delegates=False,
     convention=None,
     datetime=True,
-    yaqlized=False,
+    yaqlized=None,
     group_by_agg_fallback=True,
 ):
+
+    if yaqlized is not None:
+        warnings.warn(
+            'The yaqlization feature is deprecated and will be '
+            'removed in a future release.',
+            DeprecationWarning,
+            stacklevel=2,
+        )
 
     context = _setup_context(data, context, finalizer, convention)
     if system:
